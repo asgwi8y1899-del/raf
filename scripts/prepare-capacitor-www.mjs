@@ -3,11 +3,12 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const clientDir = join(root, "dist", "client");
+const vercelStatic = join(root, ".vercel", "output", "static");
+const clientDir = existsSync(vercelStatic) ? vercelStatic : join(root, "dist", "client");
 const www = join(root, "www");
 
 if (!existsSync(clientDir)) {
-  console.error("لم يُبنَ مجلد dist/client. شغّل npm run build أولاً.");
+  console.error("Build output not found. Run npm run build first.");
   process.exit(1);
 }
 
@@ -21,8 +22,8 @@ if (!existsSync(indexPath) && existsSync(shellPath)) {
   writeFileSync(indexPath, readFileSync(shellPath));
 }
 if (!existsSync(indexPath)) {
-  console.error("البناء لم يُخرج index.html ولا _shell.html.");
+  console.error("Build produced neither index.html nor _shell.html.");
   process.exit(1);
 }
 
-console.log("مجلد www جاهز لنسخة أندرويد.");
+console.log("www folder is ready for the Android build.");
