@@ -33,11 +33,13 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: ""
 
-      - name: Install Android 37 packages
+      - name: Install Android 37 platform
         run: |
           yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager "platforms;android-37" "build-tools;37.0.0"
+          sdkmanager "platforms;android-37"
 
       - name: Sync Capacitor Android project
         run: |
