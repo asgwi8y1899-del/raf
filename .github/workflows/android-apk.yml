@@ -36,10 +36,10 @@ jobs:
         with:
           packages: ""
 
-      - name: Install Android 37 platform
+      - name: Install Android platform (best effort)
         run: |
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager "platforms;android-37"
+          sdkmanager --list 2>/dev/null | grep -E "platforms;android-3[5-9]" || true
+          sdkmanager "platforms;android-37" || sdkmanager "platforms;android-37.0" || echo "Gradle will download the platform"
 
       - name: Sync Capacitor Android project
         run: |
